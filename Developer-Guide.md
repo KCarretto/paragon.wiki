@@ -27,3 +27,8 @@ Paragon's built-in transport mechanisms are included as subdirectories of the [t
 2. Define a `ServerTransport` type ([http example](https://godoc.org/github.com/KCarretto/paragon/pkg/agent/transport/http#ServerTransport))
 * Embed a [transport.Transport](https://godoc.org/github.com/KCarretto/paragon/pkg/agent/transport#Transport) in your `ServerTransport` struct to use for encoding & decoding messages.
 * Embed a [transport.AgentMessageWriter](https://godoc.org/github.com/KCarretto/paragon/pkg/agent/transport#AgentMessageWriter) ([implemented by the server](https://godoc.org/github.com/KCarretto/paragon/pkg/agent/c2#Server.WriteAgentMessage) to handle incoming [AgentMessages](https://godoc.org/github.com/KCarretto/paragon/pkg/agent/transport#AgentMessage)) Any received messages should be written to this dependency.
+
+# Language Development
+
+## Overview
+Renegade is a python-like DSL based on [Google Starlark](https://github.com/google/starlark-go). For language reference, please refer to the [starlark docs](https://github.com/google/starlark-go/blob/master/doc/spec.md). Renegade scripts are not executed in any special environment, instead these scripts are simply parsed and execute golang code. This enables us to expose functionality written in golang to Renegade scripts, providing a simple DSL for operators to control program execution. Renegade scripts are however limited to only be able to execute specially defined golang methods that are provided to it. We provide an abstraction in the pkg/script package to simplify method definition and enable developers to quickly add functionality.
