@@ -32,3 +32,18 @@ Paragon's built-in transport mechanisms are included as subdirectories of the [t
 
 ## Overview
 Renegade is a python-like DSL based on [Google Starlark](https://github.com/google/starlark-go). For language reference, please refer to the [starlark docs](https://github.com/google/starlark-go/blob/master/doc/spec.md). Renegade scripts are not executed in any special environment, instead these scripts are simply parsed and execute golang code. This enables us to expose functionality written in golang to Renegade scripts, providing a simple DSL for operators to control program execution. Renegade scripts are however limited to only be able to execute specially defined golang methods that are provided to it. We provide an abstraction in the pkg/script package to simplify method definition and enable developers to quickly add functionality.
+
+# running the teamserver
+
+```
+PG_DISABLE_CORS=1 go run -tags=dev ./cmd/teamserver
+```
+
+# running the frontend
+
+run the teamserver and
+
+```
+cd www && npm i && npm start
+```
+
